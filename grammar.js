@@ -150,6 +150,7 @@ module.exports = grammar({
 
     fn_type: $ => seq(
       choice('fn', 'gen'),
+      optional($.type_params),
       $.params,
       optional($.type_annotation),
     ),
@@ -272,7 +273,7 @@ module.exports = grammar({
 
     type_param: $ => seq(
       $.identifier,
-      $.type_annotation,
+      optional($.type_annotation),
     ),
 
     type_args: $ => seq(

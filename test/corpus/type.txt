@@ -87,3 +87,52 @@ let newAccums = fn(): List<fn(x: Int): Void> {
                         (binary_exp
                           (identifier)
                           (identifier))))))))))))))
+
+===========================================
+Type parameters with and without bounds
+===========================================
+
+let apply = fn<T, U: Num>(f: fn(x: T): U, x): U { f(x) }
+
+---
+
+(module
+  (statement
+    (let
+      (identifier)
+      (fn
+        (fn_type
+          (type_params
+            (type_param
+              (identifier))
+            (type_param
+              (identifier)
+              (type_annotation
+                (type
+                  (named_type
+                    (identifier))))))
+          (params
+            (identifier)
+            (type_annotation
+              (type
+                (fn_type
+                  (params
+                    (identifier)
+                    (type_annotation
+                      (type
+                        (named_type
+                          (identifier)))))
+                  (type_annotation
+                    (type
+                      (named_type
+                        (identifier)))))))
+            (identifier))
+          (type_annotation
+            (type
+              (named_type
+                (identifier)))))
+        (block
+          (statement
+            (call
+              (identifier)
+              (identifier))))))))
