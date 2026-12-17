@@ -1,0 +1,68 @@
+name: Build release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  source-release:
+    name: Make source release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the tag matches the package versions
+        run: |
+          npm_version=$(jq -r .version package.json)
+          cargo_version=$(grep -m1 '^version' Cargo.toml | grep -o '[0-9.]\+')
+          test "$TAG" = "v$npm_version" || { echo "Tag $TAG does not match version $npm_version in package.json"; exit 1; }
+          test "$TAG" = "v$cargo_version" || { echo "Tag $TAG does not match version $cargo_version in Cargo.toml"; exit 1; }
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Build
+        run: |
+          mkdir dist
+          npm pack --pack-destination dist
+      - name: Make the release
+        run: gh release create "$TAG" --title "Release $TAG" dist/*
+
+  npm-release:
+    name: Publish to npm
+    needs: source-release
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # Trusted publishing needs npm >= 11.5.1.
+      - name: Update npm
+        run: npm install -g npm@latest
+      - name: Publish to npm
+        run: npm publish --access public
+
+  crates-release:
+    name: Publish to crates.io
+    needs: source-release
+    runs-on: ubuntu-latest
+    environment: crates-io
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+      - name: Publish to crates.io
+        run: cargo publish
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
