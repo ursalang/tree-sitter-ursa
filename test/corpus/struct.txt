@@ -1,0 +1,231 @@
+=======
+Structs
+=======
+
+struct Empty {}
+struct Point {
+    x: Num
+    y: Num = 0
+    var label: Str = ""
+}
+struct Box<T> { v: T }
+let p = Point {x = 3}
+Box<Num> {v = 1}
+
+---
+
+(module
+  (statement
+    (struct_decl
+      (identifier)))
+  (statement
+    (struct_decl
+      (identifier)
+      (struct_member
+        (identifier)
+        (type_annotation
+          (type
+            (named_type
+              (identifier)))))
+      (struct_member
+        (identifier)
+        (type_annotation
+          (type
+            (named_type
+              (identifier))))
+        (number))
+      (struct_member
+        (identifier)
+        (type_annotation
+          (type
+            (named_type
+              (identifier))))
+        (string))))
+  (statement
+    (struct_decl
+      (identifier)
+      (type_params
+        (type_param
+          (identifier)))
+      (struct_member
+        (identifier)
+        (type_annotation
+          (type
+            (named_type
+              (identifier)))))))
+  (statement
+    (let
+      (identifier)
+      (object
+        (named_type
+          (identifier))
+        (member
+          (identifier)
+          (number)))))
+  (statement
+    (object
+      (named_type
+        (identifier)
+        (type_args
+          (type
+            (named_type
+              (identifier)))))
+      (member
+        (identifier)
+        (number)))))
+
+=======
+Traits
+=======
+
+trait Shape {
+    area: fn(self): Num
+    isBig: fn(self): Bool { self.area() > 100 }
+}
+trait Ord: Eq + Show { lt: fn(self, other: Self): Bool }
+trait Container<T> {}
+
+---
+
+(module
+  (statement
+    (trait_decl
+      (identifier)
+      (method_decl
+        (identifier)
+        (fn_type
+          (params
+            (identifier))
+          (type_annotation
+            (type
+              (named_type
+                (identifier))))))
+      (method_decl
+        (identifier)
+        (fn_type
+          (params
+            (identifier))
+          (type_annotation
+            (type
+              (named_type
+                (identifier)))))
+        (block
+          (statement
+            (binary_exp
+              (call
+                (property_exp
+                  (identifier)
+                  (property_identifier)))
+              (number)))))))
+  (statement
+    (trait_decl
+      (identifier)
+      (super_traits
+        (named_type
+          (identifier))
+        (named_type
+          (identifier)))
+      (method_decl
+        (identifier)
+        (fn_type
+          (params
+            (identifier)
+            (identifier)
+            (type_annotation
+              (type
+                (named_type
+                  (identifier)))))
+          (type_annotation
+            (type
+              (named_type
+                (identifier))))))))
+  (statement
+    (trait_decl
+      (identifier)
+      (type_params
+        (type_param
+          (identifier))))))
+
+=====
+Impls
+=====
+
+impl Point {
+    pub norm2: fn(self) { self.x * self.x }
+
+    other: fn(self) {}
+}
+impl Shape for Square { area: fn(self) { 1 } }
+impl<T> Container<T> for Box<T> {
+    get: fn(self, i) { self.v }
+}
+
+---
+
+(module
+  (statement
+    (impl
+      (named_type
+        (identifier))
+      (method
+        (identifier)
+        (fn_type
+          (params
+            (identifier)))
+        (block
+          (statement
+            (binary_exp
+              (property_exp
+                (identifier)
+                (property_identifier))
+              (property_exp
+                (identifier)
+                (property_identifier))))))
+      (method
+        (identifier)
+        (fn_type
+          (params
+            (identifier)))
+        (block))))
+  (statement
+    (impl
+      (named_type
+        (identifier))
+      (named_type
+        (identifier))
+      (method
+        (identifier)
+        (fn_type
+          (params
+            (identifier)))
+        (block
+          (statement
+            (number))))))
+  (statement
+    (impl
+      (type_params
+        (type_param
+          (identifier)))
+      (named_type
+        (identifier)
+        (type_args
+          (type
+            (named_type
+              (identifier)))))
+      (named_type
+        (identifier)
+        (type_args
+          (type
+            (named_type
+              (identifier)))))
+      (method
+        (identifier)
+        (fn_type
+          (params
+            (identifier)
+            (identifier)))
+        (block
+          (statement
+            (property_exp
+              (identifier)
+              (property_identifier))))))))

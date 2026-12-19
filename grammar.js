@@ -52,6 +52,9 @@ module.exports = grammar({
     statement: $ => choice(
       $.let,
       $.use,
+      $.struct_decl,
+      $.trait_decl,
+      $.impl,
       $.break,
       $.continue,
       $.return,
@@ -82,6 +85,54 @@ module.exports = grammar({
     ),
 
     use: $ => prec.right(seq('use', $._path)),
+
+    struct_decl: $ => seq(
+      'struct',
+      field('name', $.identifier),
+      optional($.type_params),
+      braced($.struct_member, $._sc),
+    ),
+
+    struct_member: $ => seq(
+      optional('var'),
+      field('name', $.identifier),
+      optional($.type_annotation),
+      optional(seq('=', field('default', $._exp))),
+    ),
+
+    trait_decl: $ => seq(
+      'trait',
+      field('name', $.identifier),
+      optional($.type_params),
+      optional($.super_traits),
+      braced($.method_decl, $._sc),
+    ),
+
+    super_traits: $ => seq(':', sep1($.named_type, '+')),
+
+    method_decl: $ => seq(
+      optional('pub'),
+      field('name', $.identifier),
+      ':',
+      $.fn_type,
+      optional($.block),
+    ),
+
+    impl: $ => seq(
+      'impl',
+      optional($.type_params),
+      $.named_type,
+      optional(seq('for', $.named_type)),
+      braced($.method, $._sc),
+    ),
+
+    method: $ => seq(
+      optional('pub'),
+      field('name', $.identifier),
+      ':',
+      $.fn_type,
+      $.block,
+    ),
 
     _sc: $ => choice($._automatic_semicolon, ';'),
 
@@ -295,6 +346,13 @@ module.exports = grammar({
     line_comment: () => token(seq('//', /.*/)),
   },
 });
+
+// A list of items in braces, separated by and optionally followed by
+// `sep`. The separator may only follow an item, so that an automatic
+// semicolon is not inserted after the opening brace.
+function braced(rule, sep) {
+  return seq('{', optional(seq(sep1(rule, sep), optional(sep))), '}');
+}
 
 function sep1(rule, sep) {
   return seq(rule, repeat(seq(sep, rule)));
