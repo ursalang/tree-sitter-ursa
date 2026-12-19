@@ -11,6 +11,8 @@ struct Point {
 struct Box<T> { v: T }
 let p = Point {x = 3}
 Box<Num> {v = 1}
+let e = Empty {}
+if p {}
 
 ---
 
@@ -72,7 +74,17 @@ Box<Num> {v = 1}
               (identifier)))))
       (member
         (identifier)
-        (number)))))
+        (number))))
+  (statement
+    (let
+      (identifier)
+      (object
+        (named_type
+          (identifier)))))
+  (statement
+    (if
+      (identifier)
+      (block))))
 
 =======
 Traits

@@ -237,6 +237,8 @@ module.exports = grammar({
       choice(
         seq(optional($.named_type), '{', sep1($.member, $._sc), $._sc, '}'),
         seq('{', ';', '}'),
+        // A struct literal with no members.
+        seq($.named_type, '{', '}'),
       ),
     ),
 
@@ -251,7 +253,8 @@ module.exports = grammar({
     binary_exp: $ => choice(
       prec.left(1, seq($._exp, field('operator', choice('or', 'and')), $._exp)),
       prec.left(3, seq($._exp, field('operator', choice('&', '^', '|', '<<', '>>', '>>>')), $._exp)),
-      prec.left(4, seq($._exp, field('operator', choice('==', '!=', '<', '<=', '>', '>=')), $._exp)),
+      // Prefer a struct literal with type arguments to comparisons.
+      prec.dynamic(-1, prec.left(4, seq($._exp, field('operator', choice('==', '!=', '<', '<=', '>', '>=')), $._exp))),
       prec.left(5, seq($._exp, field('operator', choice('+', '-')), $._exp)),
       prec.left(6, seq($._exp, field('operator', choice('*', '/', '%')), $._exp)),
       prec.left(7, seq($._exp, field('operator', '**'), $._exp)),
