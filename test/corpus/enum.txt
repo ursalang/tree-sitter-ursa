@@ -1,0 +1,148 @@
+=====
+Enums
+=====
+
+enum Shape {
+    Circle { radius: Num }
+    Rect { width: Num; height: Num = 1 }
+    Empty
+}
+enum Option<T> { Some { value: T }; None }
+let c = Shape.Circle { radius = 2 }
+let e = Shape.Empty
+Circle { radius = 1 }
+
+---
+
+(module
+  (statement
+    (enum_decl
+      (identifier)
+      (variant
+        (identifier)
+        (struct_member
+          (identifier)
+          (type_annotation
+            (type
+              (named_type
+                (identifier))))))
+      (variant
+        (identifier)
+        (struct_member
+          (identifier)
+          (type_annotation
+            (type
+              (named_type
+                (identifier)))))
+        (struct_member
+          (identifier)
+          (type_annotation
+            (type
+              (named_type
+                (identifier))))
+          (number)))
+      (variant
+        (identifier))))
+  (statement
+    (enum_decl
+      (identifier)
+      (type_params
+        (type_param
+          (identifier)))
+      (variant
+        (identifier)
+        (struct_member
+          (identifier)
+          (type_annotation
+            (type
+              (named_type
+                (identifier))))))
+      (variant
+        (identifier))))
+  (statement
+    (let
+      (identifier)
+      (object
+        (named_type
+          (identifier)
+          (identifier))
+        (member
+          (identifier)
+          (number)))))
+  (statement
+    (let
+      (identifier)
+      (property_exp
+        (identifier)
+        (property_identifier))))
+  (statement
+    (object
+      (named_type
+        (identifier))
+      (member
+        (identifier)
+        (number)))))
+
+=====
+Match
+=====
+
+match s {
+    Shape.Circle { radius } => 3 * radius ** 2
+    Rect { w = width; height } => w * height
+    Empty => 0
+    _ => {
+        0
+    }
+}
+match x { A => 1; B => 2 }
+
+---
+
+(module
+  (statement
+    (match
+      (identifier)
+      (match_arm
+        (pattern
+          (identifier)
+          (identifier)
+          (pattern_member
+            (identifier)))
+        (binary_exp
+          (number)
+          (binary_exp
+            (identifier)
+            (number))))
+      (match_arm
+        (pattern
+          (identifier)
+          (pattern_member
+            (identifier)
+            (identifier))
+          (pattern_member
+            (identifier)))
+        (binary_exp
+          (identifier)
+          (identifier)))
+      (match_arm
+        (pattern
+          (identifier))
+        (number))
+      (match_arm
+        (pattern
+          (wildcard))
+        (block
+          (statement
+            (number))))))
+  (statement
+    (match
+      (identifier)
+      (match_arm
+        (pattern
+          (identifier))
+        (number))
+      (match_arm
+        (pattern
+          (identifier))
+        (number)))))

@@ -53,6 +53,7 @@ module.exports = grammar({
       $.let,
       $.use,
       $.struct_decl,
+      $.enum_decl,
       $.trait_decl,
       $.impl,
       $.break,
@@ -98,6 +99,18 @@ module.exports = grammar({
       field('name', $.identifier),
       optional($.type_annotation),
       optional(seq('=', field('default', $._exp))),
+    ),
+
+    enum_decl: $ => seq(
+      'enum',
+      field('name', $.identifier),
+      optional($.type_params),
+      braced($.variant, $._sc),
+    ),
+
+    variant: $ => seq(
+      field('name', $.identifier),
+      optional(braced($.struct_member, $._sc)),
     ),
 
     trait_decl: $ => seq(
@@ -156,6 +169,7 @@ module.exports = grammar({
       $.binary_exp,
       $.unary_exp,
       $.if,
+      $.match,
       $.for,
       $.loop,
       $.assignment,
@@ -192,6 +206,33 @@ module.exports = grammar({
         seq('else', choice($.block, $.if)),
       ),
       $._if,
+    ),
+
+    match: $ => seq(
+      'match',
+      field('value', $._exp),
+      braced($.match_arm, $._sc),
+    ),
+
+    match_arm: $ => seq(
+      $.pattern,
+      '=>',
+      $._exp,
+    ),
+
+    pattern: $ => choice(
+      $.wildcard,
+      seq(
+        $._path,
+        optional(braced($.pattern_member, $._sc)),
+      ),
+    ),
+
+    wildcard: () => '_',
+
+    pattern_member: $ => seq(
+      field('name', $.identifier),
+      optional(seq('=', field('member', $.identifier))),
     ),
 
     fn: $ => seq(

@@ -30,6 +30,11 @@
 
 (identifier) @variable
 
+; Patterns
+;---------
+
+(wildcard) @variable.builtin
+
 ; Properties
 ;-----------
 
@@ -79,6 +84,7 @@
   "<<"
   ">>"
   ">>>"
+  "=>"
 ] @operator
 
 [
@@ -96,6 +102,7 @@
   "break"
   (continue)
   "else"
+  "enum"
   "for"
   "fn"
   "if"
@@ -103,6 +110,7 @@
   "in"
   "let"
   "loop"
+  "match"
   "not"
   "or"
   "pub"

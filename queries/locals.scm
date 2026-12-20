@@ -4,6 +4,7 @@
 [
   (block)
   (fn)
+  (match_arm)
 ] @local.scope
 
 ; Definitions
@@ -14,6 +15,9 @@
 
 (for
   identifier: (identifier) @local.definition)
+
+(pattern_member
+  name: (identifier) @local.definition)
 
 ; References
 ;------------
