@@ -1157,6 +1157,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "is_exp"
+        },
+        {
+          "type": "SYMBOL",
           "name": "unary_exp"
         },
         {
@@ -1488,8 +1492,8 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "wildcard"
+          "type": "STRING",
+          "value": "else"
         },
         {
           "type": "SEQ",
@@ -1572,10 +1576,6 @@
           ]
         }
       ]
-    },
-    "wildcard": {
-      "type": "STRING",
-      "value": "_"
     },
     "pattern_member": {
       "type": "SEQ",
@@ -2358,6 +2358,77 @@
           }
         }
       ]
+    },
+    "is_exp": {
+      "type": "PREC_LEFT",
+      "value": 4,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "value",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_exp"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "is"
+          },
+          {
+            "type": "FIELD",
+            "name": "pattern",
+            "content": {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_is_pattern"
+              },
+              "named": true,
+              "value": "pattern"
+            }
+          }
+        ]
+      }
+    },
+    "_is_pattern": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "identifier"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "IMMEDIATE_TOKEN",
+                    "content": {
+                      "type": "STRING",
+                      "value": "."
+                    }
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "identifier"
+                  }
+                ]
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
     },
     "unary_exp": {
       "type": "CHOICE",

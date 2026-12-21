@@ -30,11 +30,6 @@
 
 (identifier) @variable
 
-; Patterns
-;---------
-
-(wildcard) @variable.builtin
-
 ; Properties
 ;-----------
 
@@ -108,6 +103,7 @@
   "if"
   "impl"
   "in"
+  "is"
   "let"
   "loop"
   "match"

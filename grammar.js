@@ -167,6 +167,7 @@ module.exports = grammar({
     _exp: $ => choice(
       $._primary,
       $.binary_exp,
+      $.is_exp,
       $.unary_exp,
       $.if,
       $.match,
@@ -221,14 +222,12 @@ module.exports = grammar({
     ),
 
     pattern: $ => choice(
-      $.wildcard,
+      'else',
       seq(
         $._path,
         optional(braced($.pattern_member, $._sc)),
       ),
     ),
-
-    wildcard: () => '_',
 
     pattern_member: $ => seq(
       field('name', $.identifier),
@@ -300,6 +299,17 @@ module.exports = grammar({
       prec.left(6, seq($._exp, field('operator', choice('*', '/', '%')), $._exp)),
       prec.left(7, seq($._exp, field('operator', '**'), $._exp)),
     ),
+
+    is_exp: $ => prec.left(4, seq(
+      field('value', $._exp),
+      'is',
+      field('pattern', alias($._is_pattern, $.pattern)),
+    )),
+
+    _is_pattern: $ => prec.right(seq(
+      $.identifier,
+      optional(seq(token.immediate('.'), $.identifier)),
+    )),
 
     unary_exp: $ => choice(
       prec.left(2, seq('not', $._exp)),

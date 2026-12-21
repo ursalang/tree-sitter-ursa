@@ -91,7 +91,7 @@ match s {
     Shape.Circle { radius } => 3 * radius ** 2
     Rect { w = width; height } => w * height
     Empty => 0
-    _ => {
+    else => {
         0
     }
 }
@@ -130,8 +130,7 @@ match x { A => 1; B => 2 }
           (identifier))
         (number))
       (match_arm
-        (pattern
-          (wildcard))
+        (pattern)
         (block
           (statement
             (number))))))
@@ -146,3 +145,41 @@ match x { A => 1; B => 2 }
         (pattern
           (identifier))
         (number)))))
+
+================================================================================
+Variant tests with is
+================================================================================
+
+if s is Shape.Circle { s.radius }
+let ok = not r is Ok and x + 1 is Some
+
+---
+
+(module
+  (statement
+    (if
+      (is_exp
+        (identifier)
+        (pattern
+          (identifier)
+          (identifier)))
+      (block
+        (statement
+          (property_exp
+            (identifier)
+            (property_identifier))))))
+  (statement
+    (let
+      (identifier)
+      (binary_exp
+        (unary_exp
+          (is_exp
+            (identifier)
+            (pattern
+              (identifier))))
+        (is_exp
+          (binary_exp
+            (identifier)
+            (number))
+          (pattern
+            (identifier)))))))
