@@ -8,6 +8,7 @@
   },
   "main": "bindings/node",
   "scripts": {
+    "generate": "tree-sitter generate --abi 14",
     "test": "tree-sitter test"
   },
   "author": "Reuben Thomas",
