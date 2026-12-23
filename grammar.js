@@ -326,7 +326,9 @@ module.exports = grammar({
 
     identifier: $ => /\p{ID_Start}\p{ID_Continue}*/,
 
-    number: $ => /[+-]?[0-9.eE]+/,
+    // A `.' is only part of a number if a digit follows it: `3.toString()' is a
+    // method invocation.
+    number: $ => /[+-]?([0-9]*\.)?[0-9]+/,
 
     bool: () => choice('false', 'true'),
 

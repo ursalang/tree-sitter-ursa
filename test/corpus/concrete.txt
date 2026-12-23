@@ -4,12 +4,33 @@ Numbers
 
 4;
 -1;
+1.5;
+.25;
 
 ---
 
-(module 
+(module
+    (statement (number))
+    (statement (number))
     (statement (number))
     (statement (number)))
+
+
+==================
+Method of a number
+==================
+
+3.toString();
+1.5.exp(2);
+
+---
+
+(module
+    (statement (call
+        function: (property_exp (number) (property_identifier))))
+    (statement (call
+        function: (property_exp (number) (property_identifier))
+        (number))))
 
 
 =======
