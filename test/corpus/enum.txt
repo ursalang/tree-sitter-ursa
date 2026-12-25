@@ -183,3 +183,77 @@ let ok = not r is Ok and x + 1 is Some
             (number))
           (pattern
             (identifier)))))))
+
+================================================================================
+Type arguments before a function or variant
+================================================================================
+
+let s = Stack<Num>.new()
+let n = Option<Num>.None
+let o = Option<List<Num>>.Some {value = 1}
+f(Stack<Num>.of(1).push(2), a < b, c > d)
+
+---
+
+(module
+  (statement
+    (let
+      (identifier)
+      (call
+        (type_member
+          (identifier)
+          (type_args
+            (type
+              (named_type
+                (identifier))))
+          (property_identifier)))))
+  (statement
+    (let
+      (identifier)
+      (type_member
+        (identifier)
+        (type_args
+          (type
+            (named_type
+              (identifier))))
+        (property_identifier))))
+  (statement
+    (let
+      (identifier)
+      (object
+        (type_member
+          (identifier)
+          (type_args
+            (type
+              (named_type
+                (identifier)
+                (type_args
+                  (type
+                    (named_type
+                      (identifier)))))))
+          (property_identifier))
+        (member
+          (identifier)
+          (number)))))
+  (statement
+    (call
+      (identifier)
+      (call
+        (property_exp
+          (call
+            (type_member
+              (identifier)
+              (type_args
+                (type
+                  (named_type
+                    (identifier))))
+              (property_identifier))
+            (number))
+          (property_identifier))
+        (number))
+      (binary_exp
+        (identifier)
+        (identifier))
+      (binary_exp
+        (identifier)
+        (identifier)))))

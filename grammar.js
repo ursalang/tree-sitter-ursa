@@ -22,7 +22,10 @@ module.exports = grammar({
     $.raw_string_literal,
   ],
 
-  conflicts: $ => [[$.let, $.let], [$.if, $.if], [$._path, $._primary]],
+  conflicts: $ => [
+    [$.let, $.let], [$.if, $.if],
+    [$._path, $._primary], [$._path, $.type_member], [$._path, $._primary, $.type_member],
+  ],
 
   rules: {
     module: $ => seq(
@@ -161,6 +164,7 @@ module.exports = grammar({
       $.list,
       $.map,
       $.object,
+      $.type_member,
       $.block,
     ),
 
@@ -275,11 +279,20 @@ module.exports = grammar({
     // we could not use precedence to force `map` to be preferred to `object`.
     object: $ => prec(1,
       choice(
-        seq(optional($.named_type), '{', sep1($.member, $._sc), $._sc, '}'),
+        seq(optional(choice($.named_type, $.type_member)), '{', sep1($.member, $._sc), $._sc, '}'),
         seq('{', ';', '}'),
         // A struct literal with no members.
-        seq($.named_type, '{', '}'),
+        seq(choice($.named_type, $.type_member), '{', '}'),
       ),
+    ),
+
+    // An associated function or variant of a type given type arguments, such
+    // as `Stack<Num>.new' or `Option<Num>.None'.
+    type_member: $ => seq(
+      $.identifier,
+      $.type_args,
+      token.immediate('.'),
+      alias($.identifier, $.property_identifier),
     ),
 
     member: $ => seq($.identifier, '=', $._exp),

@@ -104,6 +104,10 @@
           "named": true
         },
         {
+          "type": "type_member",
+          "named": true
+        },
+        {
           "type": "unary_exp",
           "named": true
         },
@@ -230,6 +234,10 @@
           "named": true
         },
         {
+          "type": "type_member",
+          "named": true
+        },
+        {
           "type": "unary_exp",
           "named": true
         },
@@ -338,6 +346,10 @@
         },
         {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "type_member",
           "named": true
         },
         {
@@ -539,6 +551,10 @@
           "named": true
         },
         {
+          "type": "type_member",
+          "named": true
+        },
+        {
           "type": "unary_exp",
           "named": true
         },
@@ -670,6 +686,10 @@
           "named": true
         },
         {
+          "type": "type_member",
+          "named": true
+        },
+        {
           "type": "unary_exp",
           "named": true
         },
@@ -789,6 +809,10 @@
             "named": true
           },
           {
+            "type": "type_member",
+            "named": true
+          },
+          {
             "type": "unary_exp",
             "named": true
           },
@@ -893,6 +917,10 @@
         },
         {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "type_member",
           "named": true
         },
         {
@@ -1097,6 +1125,10 @@
             "named": true
           },
           {
+            "type": "type_member",
+            "named": true
+          },
+          {
             "type": "unary_exp",
             "named": true
           },
@@ -1216,6 +1248,10 @@
         },
         {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "type_member",
           "named": true
         },
         {
@@ -1371,6 +1407,10 @@
             "named": true
           },
           {
+            "type": "type_member",
+            "named": true
+          },
+          {
             "type": "unary_exp",
             "named": true
           },
@@ -1480,6 +1520,10 @@
         },
         {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "type_member",
           "named": true
         },
         {
@@ -1612,6 +1656,10 @@
             "named": true
           },
           {
+            "type": "type_member",
+            "named": true
+          },
+          {
             "type": "unary_exp",
             "named": true
           },
@@ -1731,6 +1779,10 @@
         },
         {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "type_member",
           "named": true
         },
         {
@@ -1860,6 +1912,10 @@
           "named": true
         },
         {
+          "type": "type_member",
+          "named": true
+        },
+        {
           "type": "unary_exp",
           "named": true
         },
@@ -1976,6 +2032,10 @@
           },
           {
             "type": "string",
+            "named": true
+          },
+          {
+            "type": "type_member",
             "named": true
           },
           {
@@ -2105,6 +2165,10 @@
           "named": true
         },
         {
+          "type": "type_member",
+          "named": true
+        },
+        {
           "type": "unary_exp",
           "named": true
         },
@@ -2213,6 +2277,10 @@
         },
         {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "type_member",
           "named": true
         },
         {
@@ -2339,6 +2407,10 @@
         },
         {
           "type": "named_type",
+          "named": true
+        },
+        {
+          "type": "type_member",
           "named": true
         }
       ]
@@ -2513,6 +2585,10 @@
           "named": true
         },
         {
+          "type": "type_member",
+          "named": true
+        },
+        {
           "type": "unary_exp",
           "named": true
         },
@@ -2621,6 +2697,10 @@
         },
         {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "type_member",
           "named": true
         },
         {
@@ -2764,6 +2844,10 @@
         },
         {
           "type": "trait_decl",
+          "named": true
+        },
+        {
+          "type": "type_member",
           "named": true
         },
         {
@@ -2925,6 +3009,10 @@
             "named": true
           },
           {
+            "type": "type_member",
+            "named": true
+          },
+          {
             "type": "unary_exp",
             "named": true
           },
@@ -3049,6 +3137,29 @@
       "types": [
         {
           "type": "type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "type_member",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "property_identifier",
+          "named": true
+        },
+        {
+          "type": "type_args",
           "named": true
         }
       ]
@@ -3186,6 +3297,10 @@
         },
         {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "type_member",
           "named": true
         },
         {
@@ -3338,6 +3453,10 @@
         },
         {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "type_member",
           "named": true
         },
         {

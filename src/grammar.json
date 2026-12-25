@@ -1140,6 +1140,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "type_member"
+        },
+        {
+          "type": "SYMBOL",
           "name": "block"
         }
       ]
@@ -1984,8 +1988,17 @@
                 "type": "CHOICE",
                 "members": [
                   {
-                    "type": "SYMBOL",
-                    "name": "named_type"
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "named_type"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "type_member"
+                      }
+                    ]
                   },
                   {
                     "type": "BLANK"
@@ -2052,8 +2065,17 @@
             "type": "SEQ",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "named_type"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "named_type"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "type_member"
+                  }
+                ]
               },
               {
                 "type": "STRING",
@@ -2067,6 +2089,35 @@
           }
         ]
       }
+    },
+    "type_member": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "type_args"
+        },
+        {
+          "type": "IMMEDIATE_TOKEN",
+          "content": {
+            "type": "STRING",
+            "value": "."
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          },
+          "named": true,
+          "value": "property_identifier"
+        }
+      ]
     },
     "member": {
       "type": "SEQ",
@@ -2987,6 +3038,15 @@
     [
       "_path",
       "_primary"
+    ],
+    [
+      "_path",
+      "type_member"
+    ],
+    [
+      "_path",
+      "_primary",
+      "type_member"
     ]
   ],
   "precedences": [],
