@@ -75,6 +75,7 @@ module.exports = grammar({
       seq(
         choice('let', 'var'),
         field('identifier', $.identifier),
+        optional($.type_annotation),
         '=',
         field('value', $._exp),
         optional($._automatic_semicolon),
@@ -83,6 +84,7 @@ module.exports = grammar({
       seq(
         choice('let', 'var'),
         field('identifier', $.identifier),
+        optional($.type_annotation),
         '=',
         field('value', $._exp),
       ),
@@ -161,12 +163,16 @@ module.exports = grammar({
       $.number,
       $.fn,
       seq('(', $._exp, ')'),
+      $.typed_exp,
       $.list,
       $.map,
       $.object,
       $.type_member,
       $.block,
     ),
+
+    // An expression annotated with its type.
+    typed_exp: $ => seq('(', field('value', $._exp), $.type_annotation, ')'),
 
     _exp: $ => choice(
       $._primary,
