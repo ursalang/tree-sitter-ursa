@@ -56,3 +56,16 @@ r"hello there
 
 (module
     (statement (raw_string_literal)))
+
+
+============
+Void and null
+============
+
+void; null
+
+---
+
+(module
+    (statement (void))
+    (statement (identifier)))

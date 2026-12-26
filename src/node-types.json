@@ -80,10 +80,6 @@
           "named": true
         },
         {
-          "type": "null",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -109,6 +105,10 @@
         },
         {
           "type": "unary_exp",
+          "named": true
+        },
+        {
+          "type": "void",
           "named": true
         },
         {
@@ -210,10 +210,6 @@
           "named": true
         },
         {
-          "type": "null",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -239,6 +235,10 @@
         },
         {
           "type": "unary_exp",
+          "named": true
+        },
+        {
+          "type": "void",
           "named": true
         },
         {
@@ -325,10 +325,6 @@
           "named": true
         },
         {
-          "type": "null",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -354,6 +350,10 @@
         },
         {
           "type": "unary_exp",
+          "named": true
+        },
+        {
+          "type": "void",
           "named": true
         },
         {
@@ -527,10 +527,6 @@
           "named": true
         },
         {
-          "type": "null",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -556,6 +552,10 @@
         },
         {
           "type": "unary_exp",
+          "named": true
+        },
+        {
+          "type": "void",
           "named": true
         },
         {
@@ -662,10 +662,6 @@
           "named": true
         },
         {
-          "type": "null",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -691,6 +687,10 @@
         },
         {
           "type": "unary_exp",
+          "named": true
+        },
+        {
+          "type": "void",
           "named": true
         },
         {
@@ -785,10 +785,6 @@
             "named": true
           },
           {
-            "type": "null",
-            "named": true
-          },
-          {
             "type": "number",
             "named": true
           },
@@ -814,6 +810,10 @@
           },
           {
             "type": "unary_exp",
+            "named": true
+          },
+          {
+            "type": "void",
             "named": true
           },
           {
@@ -896,10 +896,6 @@
           "named": true
         },
         {
-          "type": "null",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -925,6 +921,10 @@
         },
         {
           "type": "unary_exp",
+          "named": true
+        },
+        {
+          "type": "void",
           "named": true
         },
         {
@@ -1101,10 +1101,6 @@
             "named": true
           },
           {
-            "type": "null",
-            "named": true
-          },
-          {
             "type": "number",
             "named": true
           },
@@ -1130,6 +1126,10 @@
           },
           {
             "type": "unary_exp",
+            "named": true
+          },
+          {
+            "type": "void",
             "named": true
           },
           {
@@ -1227,10 +1227,6 @@
           "named": true
         },
         {
-          "type": "null",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -1256,6 +1252,10 @@
         },
         {
           "type": "unary_exp",
+          "named": true
+        },
+        {
+          "type": "void",
           "named": true
         },
         {
@@ -1383,10 +1383,6 @@
             "named": true
           },
           {
-            "type": "null",
-            "named": true
-          },
-          {
             "type": "number",
             "named": true
           },
@@ -1412,6 +1408,10 @@
           },
           {
             "type": "unary_exp",
+            "named": true
+          },
+          {
+            "type": "void",
             "named": true
           },
           {
@@ -1499,10 +1499,6 @@
           "named": true
         },
         {
-          "type": "null",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -1528,6 +1524,10 @@
         },
         {
           "type": "unary_exp",
+          "named": true
+        },
+        {
+          "type": "void",
           "named": true
         },
         {
@@ -1632,10 +1632,6 @@
             "named": true
           },
           {
-            "type": "null",
-            "named": true
-          },
-          {
             "type": "number",
             "named": true
           },
@@ -1661,6 +1657,10 @@
           },
           {
             "type": "unary_exp",
+            "named": true
+          },
+          {
+            "type": "void",
             "named": true
           },
           {
@@ -1758,10 +1758,6 @@
           "named": true
         },
         {
-          "type": "null",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -1787,6 +1783,10 @@
         },
         {
           "type": "unary_exp",
+          "named": true
+        },
+        {
+          "type": "void",
           "named": true
         },
         {
@@ -1888,10 +1888,6 @@
           "named": true
         },
         {
-          "type": "null",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -1917,6 +1913,10 @@
         },
         {
           "type": "unary_exp",
+          "named": true
+        },
+        {
+          "type": "void",
           "named": true
         },
         {
@@ -2011,10 +2011,6 @@
             "named": true
           },
           {
-            "type": "null",
-            "named": true
-          },
-          {
             "type": "number",
             "named": true
           },
@@ -2040,6 +2036,10 @@
           },
           {
             "type": "unary_exp",
+            "named": true
+          },
+          {
+            "type": "void",
             "named": true
           },
           {
@@ -2137,10 +2137,6 @@
           "named": true
         },
         {
-          "type": "null",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -2170,6 +2166,10 @@
         },
         {
           "type": "unary_exp",
+          "named": true
+        },
+        {
+          "type": "void",
           "named": true
         },
         {
@@ -2256,10 +2256,6 @@
           "named": true
         },
         {
-          "type": "null",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -2285,6 +2281,10 @@
         },
         {
           "type": "unary_exp",
+          "named": true
+        },
+        {
+          "type": "void",
           "named": true
         },
         {
@@ -2557,10 +2557,6 @@
           "named": true
         },
         {
-          "type": "null",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -2590,6 +2586,10 @@
         },
         {
           "type": "unary_exp",
+          "named": true
+        },
+        {
+          "type": "void",
           "named": true
         },
         {
@@ -2676,10 +2676,6 @@
           "named": true
         },
         {
-          "type": "null",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -2705,6 +2701,10 @@
         },
         {
           "type": "unary_exp",
+          "named": true
+        },
+        {
+          "type": "void",
           "named": true
         },
         {
@@ -2811,10 +2811,6 @@
           "named": true
         },
         {
-          "type": "null",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -2856,6 +2852,10 @@
         },
         {
           "type": "use",
+          "named": true
+        },
+        {
+          "type": "void",
           "named": true
         },
         {
@@ -2985,10 +2985,6 @@
             "named": true
           },
           {
-            "type": "null",
-            "named": true
-          },
-          {
             "type": "number",
             "named": true
           },
@@ -3014,6 +3010,10 @@
           },
           {
             "type": "unary_exp",
+            "named": true
+          },
+          {
+            "type": "void",
             "named": true
           },
           {
@@ -3276,10 +3276,6 @@
           "named": true
         },
         {
-          "type": "null",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -3305,6 +3301,10 @@
         },
         {
           "type": "unary_exp",
+          "named": true
+        },
+        {
+          "type": "void",
           "named": true
         },
         {
@@ -3432,10 +3432,6 @@
           "named": true
         },
         {
-          "type": "null",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -3461,6 +3457,10 @@
         },
         {
           "type": "unary_exp",
+          "named": true
+        },
+        {
+          "type": "void",
           "named": true
         },
         {
@@ -3681,10 +3681,6 @@
     "named": false
   },
   {
-    "type": "null",
-    "named": true
-  },
-  {
     "type": "number",
     "named": true
   },
@@ -3727,6 +3723,10 @@
   {
     "type": "var",
     "named": false
+  },
+  {
+    "type": "void",
+    "named": true
   },
   {
     "type": "yield",

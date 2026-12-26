@@ -154,7 +154,7 @@ module.exports = grammar({
 
     _primary: $ => choice(
       $.identifier,
-      $.null,
+      $.void,
       $.bool,
       $.string,
       $.raw_string_literal,
@@ -345,7 +345,7 @@ module.exports = grammar({
 
     bool: () => choice('false', 'true'),
 
-    null: () => 'null',
+    void: () => 'void',
 
     // FIXME: Here we tolerate unescaped newlines in string literals.
     string: $ => seq(

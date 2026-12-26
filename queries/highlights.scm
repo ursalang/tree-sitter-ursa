@@ -40,7 +40,7 @@
 
 [
   (bool)
-  (null)
+  (void)
 ] @constant.builtin
 
 (string) @string

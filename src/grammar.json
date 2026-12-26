@@ -1087,7 +1087,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "null"
+          "name": "void"
         },
         {
           "type": "SYMBOL",
@@ -2670,9 +2670,9 @@
         }
       ]
     },
-    "null": {
+    "void": {
       "type": "STRING",
-      "value": "null"
+      "value": "void"
     },
     "string": {
       "type": "SEQ",
