@@ -23,3 +23,39 @@ let b = y
                     (let (identifier) (identifier))))
     (statement (let (identifier) (identifier)
                     (let (identifier) (identifier)))))
+
+================
+Type annotations
+================
+
+let a: Num = 1
+var f: fn(x: Num): Num = g and let b: Str = "x"
+(a: Num)
+
+---
+
+(module
+  (statement
+    (let
+      (identifier)
+      (type_annotation (type (named_type (identifier))))
+      (number)))
+  (statement
+    (let
+      (identifier)
+      (type_annotation
+        (type
+          (fn_type
+            (params
+              (identifier)
+              (type_annotation (type (named_type (identifier)))))
+            (type_annotation (type (named_type (identifier)))))))
+      (identifier)
+      (let
+        (identifier)
+        (type_annotation (type (named_type (identifier))))
+        (string))))
+  (statement
+    (typed_exp
+      (identifier)
+      (type_annotation (type (named_type (identifier)))))))

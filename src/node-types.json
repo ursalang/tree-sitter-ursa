@@ -104,6 +104,10 @@
           "named": true
         },
         {
+          "type": "typed_exp",
+          "named": true
+        },
+        {
           "type": "unary_exp",
           "named": true
         },
@@ -234,6 +238,10 @@
           "named": true
         },
         {
+          "type": "typed_exp",
+          "named": true
+        },
+        {
           "type": "unary_exp",
           "named": true
         },
@@ -346,6 +354,10 @@
         },
         {
           "type": "type_member",
+          "named": true
+        },
+        {
+          "type": "typed_exp",
           "named": true
         },
         {
@@ -551,6 +563,10 @@
           "named": true
         },
         {
+          "type": "typed_exp",
+          "named": true
+        },
+        {
           "type": "unary_exp",
           "named": true
         },
@@ -686,6 +702,10 @@
           "named": true
         },
         {
+          "type": "typed_exp",
+          "named": true
+        },
+        {
           "type": "unary_exp",
           "named": true
         },
@@ -809,6 +829,10 @@
             "named": true
           },
           {
+            "type": "typed_exp",
+            "named": true
+          },
+          {
             "type": "unary_exp",
             "named": true
           },
@@ -917,6 +941,10 @@
         },
         {
           "type": "type_member",
+          "named": true
+        },
+        {
+          "type": "typed_exp",
           "named": true
         },
         {
@@ -1125,6 +1153,10 @@
             "named": true
           },
           {
+            "type": "typed_exp",
+            "named": true
+          },
+          {
             "type": "unary_exp",
             "named": true
           },
@@ -1248,6 +1280,10 @@
         },
         {
           "type": "type_member",
+          "named": true
+        },
+        {
+          "type": "typed_exp",
           "named": true
         },
         {
@@ -1407,6 +1443,10 @@
             "named": true
           },
           {
+            "type": "typed_exp",
+            "named": true
+          },
+          {
             "type": "unary_exp",
             "named": true
           },
@@ -1520,6 +1560,10 @@
         },
         {
           "type": "type_member",
+          "named": true
+        },
+        {
+          "type": "typed_exp",
           "named": true
         },
         {
@@ -1656,6 +1700,10 @@
             "named": true
           },
           {
+            "type": "typed_exp",
+            "named": true
+          },
+          {
             "type": "unary_exp",
             "named": true
           },
@@ -1671,11 +1719,15 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
         {
           "type": "let",
+          "named": true
+        },
+        {
+          "type": "type_annotation",
           "named": true
         }
       ]
@@ -1779,6 +1831,10 @@
         },
         {
           "type": "type_member",
+          "named": true
+        },
+        {
+          "type": "typed_exp",
           "named": true
         },
         {
@@ -1912,6 +1968,10 @@
           "named": true
         },
         {
+          "type": "typed_exp",
+          "named": true
+        },
+        {
           "type": "unary_exp",
           "named": true
         },
@@ -2032,6 +2092,10 @@
           },
           {
             "type": "type_member",
+            "named": true
+          },
+          {
+            "type": "typed_exp",
             "named": true
           },
           {
@@ -2165,6 +2229,10 @@
           "named": true
         },
         {
+          "type": "typed_exp",
+          "named": true
+        },
+        {
           "type": "unary_exp",
           "named": true
         },
@@ -2277,6 +2345,10 @@
         },
         {
           "type": "type_member",
+          "named": true
+        },
+        {
+          "type": "typed_exp",
           "named": true
         },
         {
@@ -2585,6 +2657,10 @@
           "named": true
         },
         {
+          "type": "typed_exp",
+          "named": true
+        },
+        {
           "type": "unary_exp",
           "named": true
         },
@@ -2697,6 +2773,10 @@
         },
         {
           "type": "type_member",
+          "named": true
+        },
+        {
+          "type": "typed_exp",
           "named": true
         },
         {
@@ -2844,6 +2924,10 @@
         },
         {
           "type": "type_member",
+          "named": true
+        },
+        {
+          "type": "typed_exp",
           "named": true
         },
         {
@@ -3006,6 +3090,10 @@
           },
           {
             "type": "type_member",
+            "named": true
+          },
+          {
+            "type": "typed_exp",
             "named": true
           },
           {
@@ -3200,6 +3288,144 @@
     }
   },
   {
+    "type": "typed_exp",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "(",
+            "named": false
+          },
+          {
+            "type": ")",
+            "named": false
+          },
+          {
+            "type": "asm",
+            "named": true
+          },
+          {
+            "type": "assignment",
+            "named": true
+          },
+          {
+            "type": "await",
+            "named": true
+          },
+          {
+            "type": "binary_exp",
+            "named": true
+          },
+          {
+            "type": "block",
+            "named": true
+          },
+          {
+            "type": "bool",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "fn",
+            "named": true
+          },
+          {
+            "type": "for",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "if",
+            "named": true
+          },
+          {
+            "type": "is_exp",
+            "named": true
+          },
+          {
+            "type": "launch",
+            "named": true
+          },
+          {
+            "type": "list",
+            "named": true
+          },
+          {
+            "type": "loop",
+            "named": true
+          },
+          {
+            "type": "map",
+            "named": true
+          },
+          {
+            "type": "match",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "object",
+            "named": true
+          },
+          {
+            "type": "property_exp",
+            "named": true
+          },
+          {
+            "type": "raw_string_literal",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "type_member",
+            "named": true
+          },
+          {
+            "type": "typed_exp",
+            "named": true
+          },
+          {
+            "type": "unary_exp",
+            "named": true
+          },
+          {
+            "type": "void",
+            "named": true
+          },
+          {
+            "type": "yield",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "type_annotation",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "unary_exp",
     "named": true,
     "fields": {},
@@ -3297,6 +3523,10 @@
         },
         {
           "type": "type_member",
+          "named": true
+        },
+        {
+          "type": "typed_exp",
           "named": true
         },
         {
@@ -3453,6 +3683,10 @@
         },
         {
           "type": "type_member",
+          "named": true
+        },
+        {
+          "type": "typed_exp",
           "named": true
         },
         {
