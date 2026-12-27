@@ -59,6 +59,20 @@ r"hello there
 
 
 ============
+Byte strings
+============
+
+b"PNG\x89";
+b;
+
+---
+
+(module
+    (statement (byte_string))
+    (statement (identifier)))
+
+
+============
 Void and null
 ============
 

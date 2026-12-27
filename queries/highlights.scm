@@ -44,6 +44,7 @@
 ] @constant.builtin
 
 (string) @string
+(byte_string) @string
 
 (number) @number
 

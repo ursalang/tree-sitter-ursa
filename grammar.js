@@ -169,6 +169,7 @@ module.exports = grammar({
       $.bool,
       $.string,
       $.raw_string_literal,
+      $.byte_string,
       $.number,
       $.fn,
       seq('(', $._exp, ')'),
@@ -365,6 +366,15 @@ module.exports = grammar({
     // FIXME: Here we tolerate unescaped newlines in string literals.
     string: $ => seq(
       '"',
+      repeat(choice(
+        $._unescaped_string_fragment,
+        $._escape_sequence
+      )),
+      '"'
+    ),
+
+    byte_string: $ => seq(
+      'b"',
       repeat(choice(
         $._unescaped_string_fragment,
         $._escape_sequence

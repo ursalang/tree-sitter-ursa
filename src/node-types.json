@@ -36,6 +36,10 @@
           "named": true
         },
         {
+          "type": "byte_string",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -170,6 +174,10 @@
           "named": true
         },
         {
+          "type": "byte_string",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -286,6 +294,10 @@
         },
         {
           "type": "bool",
+          "named": true
+        },
+        {
+          "type": "byte_string",
           "named": true
         },
         {
@@ -495,6 +507,10 @@
           "named": true
         },
         {
+          "type": "byte_string",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -634,6 +650,10 @@
           "named": true
         },
         {
+          "type": "byte_string",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -721,6 +741,11 @@
     }
   },
   {
+    "type": "byte_string",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "call",
     "named": true,
     "fields": {
@@ -758,6 +783,10 @@
           },
           {
             "type": "bool",
+            "named": true
+          },
+          {
+            "type": "byte_string",
             "named": true
           },
           {
@@ -873,6 +902,10 @@
         },
         {
           "type": "bool",
+          "named": true
+        },
+        {
+          "type": "byte_string",
           "named": true
         },
         {
@@ -1085,6 +1118,10 @@
             "named": true
           },
           {
+            "type": "byte_string",
+            "named": true
+          },
+          {
             "type": "call",
             "named": true
           },
@@ -1212,6 +1249,10 @@
         },
         {
           "type": "bool",
+          "named": true
+        },
+        {
+          "type": "byte_string",
           "named": true
         },
         {
@@ -1375,6 +1416,10 @@
             "named": true
           },
           {
+            "type": "byte_string",
+            "named": true
+          },
+          {
             "type": "call",
             "named": true
           },
@@ -1492,6 +1537,10 @@
         },
         {
           "type": "bool",
+          "named": true
+        },
+        {
+          "type": "byte_string",
           "named": true
         },
         {
@@ -1632,6 +1681,10 @@
             "named": true
           },
           {
+            "type": "byte_string",
+            "named": true
+          },
+          {
             "type": "call",
             "named": true
           },
@@ -1763,6 +1816,10 @@
         },
         {
           "type": "bool",
+          "named": true
+        },
+        {
+          "type": "byte_string",
           "named": true
         },
         {
@@ -1900,6 +1957,10 @@
           "named": true
         },
         {
+          "type": "byte_string",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -2024,6 +2085,10 @@
           },
           {
             "type": "bool",
+            "named": true
+          },
+          {
+            "type": "byte_string",
             "named": true
           },
           {
@@ -2157,6 +2222,10 @@
           "named": true
         },
         {
+          "type": "byte_string",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -2277,6 +2346,10 @@
         },
         {
           "type": "bool",
+          "named": true
+        },
+        {
+          "type": "byte_string",
           "named": true
         },
         {
@@ -2585,6 +2658,10 @@
           "named": true
         },
         {
+          "type": "byte_string",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -2708,6 +2785,10 @@
           "named": true
         },
         {
+          "type": "byte_string",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -2828,6 +2909,10 @@
         },
         {
           "type": "break",
+          "named": true
+        },
+        {
+          "type": "byte_string",
           "named": true
         },
         {
@@ -3026,6 +3111,10 @@
           },
           {
             "type": "bool",
+            "named": true
+          },
+          {
+            "type": "byte_string",
             "named": true
           },
           {
@@ -3368,6 +3457,10 @@
             "named": true
           },
           {
+            "type": "byte_string",
+            "named": true
+          },
+          {
             "type": "call",
             "named": true
           },
@@ -3495,6 +3588,10 @@
         },
         {
           "type": "bool",
+          "named": true
+        },
+        {
+          "type": "byte_string",
           "named": true
         },
         {
@@ -3655,6 +3752,10 @@
         },
         {
           "type": "bool",
+          "named": true
+        },
+        {
+          "type": "byte_string",
           "named": true
         },
         {
@@ -3870,6 +3971,10 @@
   },
   {
     "type": "await",
+    "named": false
+  },
+  {
+    "type": "b\"",
     "named": false
   },
   {
