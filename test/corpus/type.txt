@@ -136,3 +136,53 @@ let apply = fn<T, U: Num>(f: fn(x: T): U, x): U { f(x) }
             (call
               (identifier)
               (identifier))))))))
+
+============
+Type aliases
+============
+
+typealias Handler = fn(req: Str): Bool
+typealias Table<V> = Map<Str, List<V>>; let type = 3
+
+---
+
+(module
+  (statement
+    (type_alias
+      (identifier)
+      (type
+        (fn_type
+          (params
+            (identifier)
+            (type_annotation
+              (type
+                (named_type
+                  (identifier)))))
+          (type_annotation
+            (type
+              (named_type
+                (identifier))))))))
+  (statement
+    (type_alias
+      (identifier)
+      (type_params
+        (type_param
+          (identifier)))
+      (type
+        (named_type
+          (identifier)
+          (type_args
+            (type
+              (named_type
+                (identifier)))
+            (type
+              (named_type
+                (identifier)
+                (type_args
+                  (type
+                    (named_type
+                      (identifier)))))))))))
+  (statement
+    (let
+      (identifier)
+      (number))))

@@ -113,5 +113,6 @@
   "return"
   "struct"
   "trait"
+  "typealias"
   "use"
 ] @keyword

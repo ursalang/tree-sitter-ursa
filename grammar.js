@@ -58,6 +58,7 @@ module.exports = grammar({
       $.struct_decl,
       $.enum_decl,
       $.trait_decl,
+      $.type_alias,
       $.impl,
       $.break,
       $.continue,
@@ -124,6 +125,14 @@ module.exports = grammar({
       optional($.type_params),
       optional($.super_traits),
       braced($.method_decl, $._sc),
+    ),
+
+    type_alias: $ => seq(
+      'typealias',
+      field('name', $.identifier),
+      optional($.type_params),
+      '=',
+      field('type', $.type),
     ),
 
     super_traits: $ => seq(':', sep1($.named_type, '+')),
