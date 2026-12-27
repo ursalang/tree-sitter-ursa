@@ -1,6 +1,6 @@
 {
   "name": "@ursalang/tree-sitter-ursa",
-  "version": "1.0.40",
+  "version": "1.0.41",
   "description": "Tree-sitter grammar for Ursa.",
   "repository": {
     "type": "git",
