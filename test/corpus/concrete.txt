@@ -6,10 +6,18 @@ Numbers
 -1;
 1.5;
 .25;
+0xfF;
+0b101;
+1e9;
+2.5e-3;
 
 ---
 
 (module
+    (statement (number))
+    (statement (number))
+    (statement (number))
+    (statement (number))
     (statement (number))
     (statement (number))
     (statement (number))
