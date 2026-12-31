@@ -5,6 +5,7 @@ enum TokenType {
     AUTOMATIC_SEMICOLON,
     BLOCK_COMMENT,
     RAW_STRING_LITERAL,
+    LINE_DOT,
 };
 
 static void advance(TSLexer *lexer) {
@@ -38,7 +39,41 @@ static void skip(TSLexer *lexer)
     lexer->advance(lexer, true);
 }
 
-static bool scan_automatic_semicolon(TSLexer *lexer)
+// Skip white space and line comments.
+static void skip_space_and_line_comments(TSLexer *lexer)
+{
+    for (;;) {
+        while (iswspace(lexer->lookahead))
+            skip(lexer);
+        if (lexer->lookahead != '/')
+            return;
+        skip(lexer);
+        if (lexer->lookahead != '/')
+            return;
+        while (!lexer->eof(lexer) && lexer->lookahead != '\n')
+            skip(lexer);
+    }
+}
+
+// Scan a `.' that is not part of a number, such as `.5'.
+static bool scan_dot(TSLexer *lexer)
+{
+    if (lexer->lookahead != '.')
+        return false;
+    advance(lexer);
+    return !iswdigit(lexer->lookahead);
+}
+
+static bool scan_line_dot(TSLexer *lexer)
+{
+    if (!scan_dot(lexer))
+        return false;
+    lexer->result_symbol = LINE_DOT;
+    lexer->mark_end(lexer);
+    return true;
+}
+
+static bool scan_automatic_semicolon(TSLexer *lexer, bool line_dot_valid)
 {
     lexer->result_symbol = AUTOMATIC_SEMICOLON;
     lexer->mark_end(lexer);
@@ -55,7 +90,19 @@ static bool scan_automatic_semicolon(TSLexer *lexer)
         skip(lexer);
     }
 
-    skip(lexer);
+    // A line that starts with `.' continues the expression before it.
+    if (line_dot_valid) {
+        while (iswspace(lexer->lookahead))
+            skip(lexer);
+        if (lexer->lookahead == '.') {
+            // If this is not a dot, it starts a number.
+            scan_line_dot(lexer);
+            return true;
+        }
+        // If there are comments first, they must be scanned before the dot.
+        skip_space_and_line_comments(lexer);
+        return !scan_dot(lexer);
+    }
 
     return true;
 }
@@ -64,10 +111,17 @@ bool tree_sitter_ursa_external_scanner_scan(void *payload, TSLexer *lexer,
                                             const bool *valid_symbols)
 {
     if (valid_symbols[AUTOMATIC_SEMICOLON]) {
-        return scan_automatic_semicolon(lexer);
+        return scan_automatic_semicolon(lexer, valid_symbols[LINE_DOT]);
     }
 
-    while (iswspace(lexer->lookahead)) lexer->advance(lexer, true);
+    bool line_start = false;
+    while (iswspace(lexer->lookahead)) {
+        line_start |= lexer->lookahead == '\n';
+        skip(lexer);
+    }
+
+    if (valid_symbols[LINE_DOT] && line_start && lexer->lookahead == '.')
+        return scan_line_dot(lexer);
 
     if (
         valid_symbols[RAW_STRING_LITERAL] &&

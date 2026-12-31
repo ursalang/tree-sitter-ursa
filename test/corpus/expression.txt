@@ -22,3 +22,58 @@ not 2;
         (number)))
     (statement (unary_exp (number)))
     (statement (binary_exp (number) (number))))
+
+=======
+Method calls and properties that start a line
+=======
+
+let x = a
+  .b(1)
+  // A comment
+  // and another
+  .c
+  .d()
+a // A comment
+  .b
+a
+.5
+f(a
+  // A comment
+  .b
+  .c, .5)
+
+---
+
+(module
+  (statement
+    (let
+      (identifier)
+      (call
+        (property_exp
+          (call
+            (property_exp
+              (identifier)
+              (property_identifier))
+            (number))
+          (line_comment)
+          (line_comment)
+          (property_identifier)
+          (property_identifier)))))
+  (statement
+    (property_exp
+      (identifier)
+      (line_comment)
+      (property_identifier)))
+  (statement
+    (identifier))
+  (statement
+    (number))
+  (statement
+    (call
+      (identifier)
+      (property_exp
+        (identifier)
+        (line_comment)
+        (property_identifier)
+        (property_identifier))
+      (number))))

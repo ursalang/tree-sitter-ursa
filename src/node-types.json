@@ -2628,7 +2628,18 @@
   {
     "type": "property_exp",
     "named": true,
-    "fields": {},
+    "fields": {
+      "line_start": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ".",
+            "named": false
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,

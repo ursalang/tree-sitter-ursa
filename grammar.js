@@ -20,6 +20,7 @@ module.exports = grammar({
     $._automatic_semicolon,
     $.block_comment,
     $.raw_string_literal,
+    $._line_dot,
   ],
 
   conflicts: $ => [
@@ -349,9 +350,16 @@ module.exports = grammar({
 
     property_exp: $ => prec.right(10, seq(
       $._exp,
-      token.immediate('.'),
-      sep1(alias($.identifier, $.property_identifier), token.immediate('.'))
+      $._dot,
+      sep1(alias($.identifier, $.property_identifier), $._dot)
     )),
+
+    // The `.' may start a line, which then continues the expression before it. The
+    // field is for formatting.
+    _dot: $ => choice(
+      token.immediate('.'),
+      field('line_start', alias($._line_dot, '.')),
+    ),
 
     identifier: $ => /\p{ID_Start}\p{ID_Continue}*/,
 
