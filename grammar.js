@@ -346,7 +346,7 @@ module.exports = grammar({
       prec.left(8, seq(choice('~', '+', '-'), $._exp)),
     ),
 
-    call: $ => prec.left(9, seq(field('function', $._exp), '(', sep($._exp, ','), ')')),
+    call: $ => prec.left(9, seq(field('function', $._exp), '(', sep($._exp, ','), optional(','), ')')),
 
     property_exp: $ => prec.right(10, seq(
       $._exp,
@@ -361,7 +361,7 @@ module.exports = grammar({
       field('line_start', alias($._line_dot, '.')),
     ),
 
-    identifier: $ => /\p{ID_Start}\p{ID_Continue}*/,
+    identifier: $ => /[\p{ID_Start}_]\p{ID_Continue}*/,
 
     // A `.' is only part of a number if a digit follows it: `3.toString()' is a
     // method invocation.

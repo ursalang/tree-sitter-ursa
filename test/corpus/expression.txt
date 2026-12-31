@@ -77,3 +77,36 @@ f(a
         (property_identifier)
         (property_identifier))
       (number))))
+
+=======
+Trailing comma in arguments
+=======
+
+f(1, 2,)
+f()
+
+---
+
+(module
+  (statement
+    (call
+      (identifier)
+      (number)
+      (number)))
+  (statement
+    (call
+      (identifier))))
+
+=======
+Identifiers that start with an underscore
+=======
+
+let _x1 = _
+
+---
+
+(module
+  (statement
+    (let
+      (identifier)
+      (identifier))))

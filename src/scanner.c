@@ -73,22 +73,22 @@ static bool scan_line_dot(TSLexer *lexer)
     return true;
 }
 
+// Whether there is a line break, a closing brace or the end of the input after any
+// spaces, which are skipped.
+static bool at_end_of_line(TSLexer *lexer)
+{
+    while (!lexer->eof(lexer) && lexer->lookahead != '\n' && iswspace(lexer->lookahead))
+        skip(lexer);
+    return lexer->eof(lexer) || lexer->lookahead == '}' || lexer->lookahead == '\n';
+}
+
+// This is called at the end of a line: see at_end_of_line.
 static bool scan_automatic_semicolon(TSLexer *lexer, bool line_dot_valid)
 {
     lexer->result_symbol = AUTOMATIC_SEMICOLON;
-    lexer->mark_end(lexer);
 
-    for (;;) {
-        if (lexer->eof(lexer))
-            return true;
-        if (lexer->lookahead == '}')
-            return true;
-        if (lexer->lookahead == '\n')
-            break;
-        if (!iswspace(lexer->lookahead))
-            return false;
-        skip(lexer);
-    }
+    if (lexer->eof(lexer) || lexer->lookahead == '}')
+        return true;
 
     // A line that starts with `.' continues the expression before it.
     if (line_dot_valid) {
@@ -111,7 +111,10 @@ bool tree_sitter_ursa_external_scanner_scan(void *payload, TSLexer *lexer,
                                             const bool *valid_symbols)
 {
     if (valid_symbols[AUTOMATIC_SEMICOLON]) {
-        return scan_automatic_semicolon(lexer, valid_symbols[LINE_DOT]);
+        // A semicolon has no width.
+        lexer->mark_end(lexer);
+        if (at_end_of_line(lexer))
+            return scan_automatic_semicolon(lexer, valid_symbols[LINE_DOT]);
     }
 
     bool line_start = false;
@@ -152,6 +155,7 @@ bool tree_sitter_ursa_external_scanner_scan(void *payload, TSLexer *lexer,
                     hash_count++;
                 }
                 if (hash_count == opening_hash_count) {
+                    lexer->mark_end(lexer);
                     return true;
                 }
             } else {
@@ -182,6 +186,7 @@ bool tree_sitter_ursa_external_scanner_scan(void *payload, TSLexer *lexer,
                     nesting_depth--;
                     if (nesting_depth == 0) {
                         lexer->result_symbol = BLOCK_COMMENT;
+                        lexer->mark_end(lexer);
                         return true;
                     }
                 } else {

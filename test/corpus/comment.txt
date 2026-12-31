@@ -20,3 +20,36 @@ Block comments
 
 (module
     (block_comment))
+
+=======
+Block comments after an expression
+=======
+
+let x = 1 /* c */
+x /* c */ + 2
+f(x /* c */)
+{ x /* c */ }
+
+---
+
+(module
+  (statement
+    (let
+      (identifier)
+      (number)))
+  (block_comment)
+  (statement
+    (binary_exp
+      (identifier)
+      (block_comment)
+      (number)))
+  (statement
+    (call
+      (identifier)
+      (identifier)
+      (block_comment)))
+  (statement
+    (block
+      (statement
+        (identifier))
+      (block_comment))))
