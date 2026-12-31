@@ -10,10 +10,14 @@ Numbers
 0b101;
 1e9;
 2.5e-3;
+4i;
+1.5e3i;
 
 ---
 
 (module
+    (statement (number))
+    (statement (number))
     (statement (number))
     (statement (number))
     (statement (number))

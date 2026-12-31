@@ -392,7 +392,7 @@ module.exports = grammar({
 
     // A `.' is only part of a number if a digit follows it: `3.toString()' is a
     // method invocation.
-    number: $ => /[+-]?(0x[0-9a-fA-F]+|0b[01]+|([0-9]*\.)?[0-9]+(e[+-]?[0-9]+)?)/,
+    number: $ => /[+-]?(0x[0-9a-fA-F]+|0b[01]+|([0-9]*\.)?[0-9]+(e[+-]?[0-9]+)?i?)/,
 
     bool: () => choice('false', 'true'),
 
