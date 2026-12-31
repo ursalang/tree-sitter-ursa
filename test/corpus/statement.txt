@@ -1,0 +1,52 @@
+
+=======
+Values on the next line
+=======
+
+return
+  // a
+  -1
+break
+  /* b */
+  letter
+yield
+  if c { yield }
+yield
+yield 2
+yield
+let d = 1
+return
+break
+
+---
+
+(module
+  (statement
+    (return
+      (line_comment)
+      (number)))
+  (statement
+    (break
+      (block_comment)
+      (identifier)))
+  (statement
+    (yield
+      (if
+        (identifier)
+        (block
+          (statement
+            (yield))))))
+  (statement
+    (yield
+      (yield
+        (number))))
+  (statement
+    (yield))
+  (statement
+    (let
+      (identifier)
+      (number)))
+  (statement
+    (return))
+  (statement
+    (break)))

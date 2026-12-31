@@ -32,6 +32,10 @@ module.exports = grammar({
     $._line_product,
     $._line_power,
     $._line_assign,
+
+    // This has no width either. It comes before a line that is the value of the
+    // `break', `return' or `yield' before it.
+    $._line_value,
   ],
 
   conflicts: $ => [
@@ -223,14 +227,16 @@ module.exports = grammar({
       $.asm,
     ),
 
-    break: $ => prec.right(seq('break', optional($._exp))),
+    _value: $ => seq(optional($._line_value), $._exp),
+
+    break: $ => prec.right(seq('break', optional($._value))),
     continue: () => 'continue',
 
-    return: $ => prec.right(seq('return', optional($._exp))),
+    return: $ => prec.right(seq('return', optional($._value))),
 
     await: $ => prec.right(seq('await', $._exp)),
     launch: $ => prec.right(seq('launch', $._exp)),
-    yield: $ => prec.right(seq('yield', optional($._exp))),
+    yield: $ => prec.right(seq('yield', optional($._value))),
 
     // Spell out the rule with and without 'else' and add it to 'conflicts'
     // in order to prevent the use of '_automatic_semicolon' from making `if

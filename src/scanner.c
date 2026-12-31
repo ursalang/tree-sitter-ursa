@@ -1,4 +1,5 @@
 #include <tree_sitter/parser.h>
+#include <string.h>
 #include <wctype.h>
 
 enum TokenType {
@@ -14,6 +15,7 @@ enum TokenType {
     LINE_PRODUCT,
     LINE_POWER,
     LINE_ASSIGN,
+    LINE_VALUE,
     NOT_AN_OPERATOR,
 };
 
@@ -86,12 +88,17 @@ static bool skip_space_and_comments(TSLexer *lexer)
     }
 }
 
+static bool is_word_char(int32_t c)
+{
+    return iswalnum(c) || c == '_' || c > 127;
+}
+
 // Skip a word, and return whether it is one of two given words.
 static bool skip_word(TSLexer *lexer, const char *word1, const char *word2)
 {
     bool is_word1 = true, is_word2 = true;
     unsigned i = 0;
-    for (; iswalnum(lexer->lookahead) || lexer->lookahead == '_' || lexer->lookahead > 127; i++) {
+    for (; is_word_char(lexer->lookahead); i++) {
         is_word1 = is_word1 && word1[i] != '\0' && lexer->lookahead == word1[i];
         is_word2 = is_word2 && word2[i] != '\0' && lexer->lookahead == word2[i];
         skip(lexer);
@@ -161,6 +168,41 @@ static bool scan_line_operator(TSLexer *lexer, const bool *valid_symbols)
     return true;
 }
 
+// Return whether an expression comes after any white space and comments.
+static bool find_expression(TSLexer *lexer)
+{
+    // The keywords that cannot start an expression.
+    static const char *const keywords[] = {
+        "and", "break", "continue", "else", "enum", "impl", "in", "is", "let", "or",
+        "pub", "return", "struct", "trait", "typealias", "use", "var",
+    };
+
+    if (lexer->eof(lexer) || skip_space_and_comments(lexer))
+        return false;
+
+    int32_t c = lexer->lookahead;
+    if (c == '.') {
+        skip(lexer);
+        return iswdigit(lexer->lookahead);
+    }
+    if (c < 128 && !iswalnum(c) && c != '_')
+        return c != 0 && strchr("+-~([{\"", c) != NULL;
+
+    char word[16];
+    unsigned len = 0;
+    for (; is_word_char(lexer->lookahead); skip(lexer)) {
+        // No keyword is this long, or has other characters.
+        if (len == sizeof(word) - 1 || lexer->lookahead > 127)
+            return true;
+        word[len++] = (char)lexer->lookahead;
+    }
+    word[len] = '\0';
+    for (unsigned i = 0; i < sizeof(keywords) / sizeof(keywords[0]); i++)
+        if (strcmp(word, keywords[i]) == 0)
+            return false;
+    return true;
+}
+
 bool tree_sitter_ursa_external_scanner_scan(void *payload, TSLexer *lexer,
                                             const bool *valid_symbols)
 {
@@ -175,7 +217,11 @@ bool tree_sitter_ursa_external_scanner_scan(void *payload, TSLexer *lexer,
             return true;
         }
         if (lexer->lookahead == '\n') {
-            if (!scan_line_operator(lexer, valid_symbols))
+            // No operator can come where a value can.
+            if (valid_symbols[LINE_VALUE])
+                lexer->result_symbol =
+                    find_expression(lexer) ? LINE_VALUE : AUTOMATIC_SEMICOLON;
+            else if (!scan_line_operator(lexer, valid_symbols))
                 lexer->result_symbol = AUTOMATIC_SEMICOLON;
             return true;
         }

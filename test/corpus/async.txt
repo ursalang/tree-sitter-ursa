@@ -3,7 +3,7 @@ Async
 =====
 
 await foo
-yield
+yield;
 yield 2
 launch f(1)
 
