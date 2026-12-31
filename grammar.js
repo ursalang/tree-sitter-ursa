@@ -20,7 +20,18 @@ module.exports = grammar({
     $._automatic_semicolon,
     $.block_comment,
     $.raw_string_literal,
+
+    // These have no width. Each comes before a line that continues the expression
+    // before it, because it starts with an operator of that kind. There is one for
+    // each precedence, so that the parser knows which expression is continued.
     $._line_dot,
+    $._line_logic,
+    $._line_bitwise,
+    $._line_compare,
+    $._line_sum,
+    $._line_product,
+    $._line_power,
+    $._line_assign,
   ],
 
   conflicts: $ => [
@@ -79,8 +90,12 @@ module.exports = grammar({
         field('identifier', $.identifier),
         optional($.type_annotation),
         '=',
-        field('value', $._exp),
-        optional($._automatic_semicolon),
+        choice(
+          // This alternative stops `and' after an operand from always being taken
+          // as an operator.
+          field('value', $._operand),
+          seq(field('value', $._exp), optional($._automatic_semicolon)),
+        ),
         seq('and', $.let),
       ),
       seq(
@@ -185,18 +200,23 @@ module.exports = grammar({
     // An expression annotated with its type.
     typed_exp: $ => seq('(', field('value', $._exp), $.type_annotation, ')'),
 
-    _exp: $ => choice(
+    // An expression that can be an operand, or be called.
+    _operand: $ => choice(
       $._primary,
       $.binary_exp,
       $.is_exp,
       $.unary_exp,
+      $.call,
+      $.property_exp,
+    ),
+
+    _exp: $ => choice(
+      $._operand,
       $.if,
       $.match,
       $.for,
       $.loop,
       $.assignment,
-      $.call,
-      $.property_exp,
       $.await,
       $.launch,
       $.yield,
@@ -316,23 +336,24 @@ module.exports = grammar({
 
     assignment: $ => prec.right(seq(
       choice($._primary, $.property_exp, $.call),
+      optional($._line_assign),
       ':=',
       $._exp,
     )),
 
     binary_exp: $ => choice(
-      prec.left(1, seq($._exp, field('operator', choice('or', 'and')), $._exp)),
-      prec.left(3, seq($._exp, field('operator', choice('&', '^', '|', '<<', '>>', '>>>')), $._exp)),
+      prec.left(1, seq($._operand, operator($._line_logic, 'or', 'and'), $._operand)),
+      prec.left(3, seq($._operand, operator($._line_bitwise, '&', '^', '|', '<<', '>>', '>>>'), $._operand)),
       // Prefer a struct literal with type arguments to comparisons.
-      prec.dynamic(-1, prec.left(4, seq($._exp, field('operator', choice('==', '!=', '<', '<=', '>', '>=')), $._exp))),
-      prec.left(5, seq($._exp, field('operator', choice('+', '-')), $._exp)),
-      prec.left(6, seq($._exp, field('operator', choice('*', '/', '%')), $._exp)),
-      prec.left(7, seq($._exp, field('operator', '**'), $._exp)),
+      prec.dynamic(-1, prec.left(4, seq($._operand, operator($._line_compare, '==', '!=', '<', '<=', '>', '>='), $._operand))),
+      prec.left(5, seq($._operand, operator($._line_sum, '+', '-'), $._operand)),
+      prec.left(6, seq($._operand, operator($._line_product, '*', '/', '%'), $._operand)),
+      prec.left(7, seq($._operand, operator($._line_power, '**'), $._operand)),
     ),
 
     is_exp: $ => prec.left(4, seq(
-      field('value', $._exp),
-      'is',
+      field('value', $._operand),
+      choice('is', seq($._line_compare, field('line_start', 'is'))),
       field('pattern', alias($._is_pattern, $.pattern)),
     )),
 
@@ -342,23 +363,23 @@ module.exports = grammar({
     )),
 
     unary_exp: $ => choice(
-      prec.left(2, seq('not', $._exp)),
-      prec.left(8, seq(choice('~', '+', '-'), $._exp)),
+      prec.left(2, seq('not', $._operand)),
+      prec.left(8, seq(choice('~', '+', '-'), $._operand)),
     ),
 
-    call: $ => prec.left(9, seq(field('function', $._exp), '(', sep($._exp, ','), optional(','), ')')),
+    call: $ => prec.left(9, seq(field('function', $._operand), '(', sep($._exp, ','), optional(','), ')')),
 
     property_exp: $ => prec.right(10, seq(
-      $._exp,
+      $._operand,
       $._dot,
       sep1(alias($.identifier, $.property_identifier), $._dot)
     )),
 
-    // The `.' may start a line, which then continues the expression before it. The
-    // field is for formatting.
+    // The first alternative is the token that `_path' uses.
     _dot: $ => choice(
       token.immediate('.'),
-      field('line_start', alias($._line_dot, '.')),
+      '.',
+      seq($._line_dot, field('line_start', '.')),
     ),
 
     identifier: $ => /[\p{ID_Start}_]\p{ID_Continue}*/,
@@ -462,4 +483,14 @@ function sep1(rule, sep) {
 
 function sep(rule, sep) {
   return optional(sep1(rule, sep));
+}
+
+// An operator, which is in the field `line_start' if it starts a line. This is for
+// formatting.
+function operator(line_start, ...operators) {
+  const op = operators.length > 1 ? choice(...operators) : operators[0]
+  return choice(
+    field('operator', op),
+    seq(line_start, field('line_start', op)),
+  )
 }

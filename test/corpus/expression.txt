@@ -110,3 +110,138 @@ let _x1 = _
     (let
       (identifier)
       (identifier))))
+
+=======
+Lines that start with an operator
+=======
+
+let x = a
+  and b
+  /* c */
+  is C // d
+  // e
+  or not f
+    == g
+
+a
+  * b
+  + c /* d */
+  / e
+
+(a
+  << b
+  ** c)
+
+x
+  := y
+
+---
+
+(module
+  (statement
+    (let
+      (identifier)
+      (binary_exp
+        (binary_exp
+          (identifier)
+          (is_exp
+            (identifier)
+            (block_comment)
+            (pattern
+              (identifier))))
+        (line_comment)
+        (line_comment)
+        (unary_exp
+          (binary_exp
+            (identifier)
+            (identifier))))))
+  (statement
+    (binary_exp
+      (binary_exp
+        (identifier)
+        (identifier))
+      (binary_exp
+        (identifier)
+        (block_comment)
+        (identifier))))
+  (statement
+    (binary_exp
+      (identifier)
+      (binary_exp
+        (identifier)
+        (identifier))))
+  (statement
+    (assignment
+      (identifier)
+      (identifier))))
+
+=======
+Lines that do not continue an expression
+=======
+
+x
+order
+y
+isn
+z
+andy
+if a { b }
+-1
+x
+.5
+
+---
+
+(module
+  (statement
+    (identifier))
+  (statement
+    (identifier))
+  (statement
+    (identifier))
+  (statement
+    (identifier))
+  (statement
+    (identifier))
+  (statement
+    (identifier))
+  (statement
+    (if
+      (identifier)
+      (block
+        (statement
+          (identifier)))))
+  (statement
+    (number))
+  (statement
+    (identifier))
+  (statement
+    (number)))
+
+=======
+Spaces and comments before a dot
+=======
+
+"a" .len()
+"a"
+  /* b */
+  // c
+  .len() . foo
+
+---
+
+(module
+  (statement
+    (call
+      (property_exp
+        (string)
+        (property_identifier))))
+  (statement
+    (property_exp
+      (call
+        (property_exp
+          (string)
+          (block_comment)
+          (line_comment)
+          (property_identifier)))
+      (property_identifier))))
